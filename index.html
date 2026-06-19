@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guna Sri Sea Foods — Weighment Slip</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Guna Sri Sea Foods</p>
+      <h1>Weighment slip generator</h1>
+      <p class="subtitle">Enter the details, check the preview, then print or save as PDF.</p>
+    </div>
+    <div class="header-actions">
+      <button class="button button-ghost" id="resetButton" type="button">New slip</button>
+      <button class="button button-ghost" id="printButton" type="button">
+        Print
+      </button>
+      <button class="button button-primary" id="downloadPdfButton" type="button">
+        <span aria-hidden="true">↓</span> Download PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor" aria-labelledby="detailsTitle">
+      <div class="section-heading">
+        <div>
+          <p class="step">01</p>
+          <h2 id="detailsTitle">Slip details</h2>
+        </div>
+        <span class="save-status" id="saveStatus">Saved locally</span>
+      </div>
+
+      <div class="field-grid">
+        <label class="field">
+          <span>Slip number</span>
+          <input id="slipNumber" inputmode="numeric" value="857">
+        </label>
+        <label class="field">
+          <span>Date</span>
+          <input id="slipDate" type="date">
+        </label>
+        <label class="field field-wide">
+          <span>Customer / party name</span>
+          <input id="customerName" value="SRI ANNAPURNA TRADERS" placeholder="Enter customer name">
+        </label>
+        <label class="field field-wide">
+          <span>Village / town</span>
+          <input id="village" value="Bhimavaram" placeholder="Enter location">
+        </label>
+      </div>
+
+      <div class="section-heading items-heading">
+        <div>
+          <p class="step">02</p>
+          <h2>Items</h2>
+        </div>
+        <button class="text-button" id="addItemButton" type="button">+ Add item</button>
+      </div>
+
+      <div class="items-table-wrap">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>Count</th>
+              <th>Kgs.</th>
+              <th>Gms.</th>
+              <th>Rate</th>
+              <th aria-label="Actions"></th>
+            </tr>
+          </thead>
+          <tbody id="itemInputs"></tbody>
+        </table>
+      </div>
+
+      <div class="editor-total">
+        <span>Grand total</span>
+        <strong id="editorTotal">₹0</strong>
+      </div>
+
+      <div class="tip">
+        <span aria-hidden="true">i</span>
+        <p>Amounts are calculated automatically as <strong>(kgs + grams ÷ 1000) × rate</strong> and rounded to the nearest rupee.</p>
+      </div>
+    </section>
+
+    <section class="preview-panel" aria-labelledby="previewTitle">
+      <div class="preview-heading">
+        <div>
+          <p class="step">03</p>
+          <h2 id="previewTitle">Print preview</h2>
+        </div>
+        <span class="paper-size">A4</span>
+      </div>
+
+      <div class="paper-stage">
+        <article class="slip" id="printableSlip">
+          <div class="slip-inner">
+            <div class="brand">
+              <svg class="brand-mark" viewBox="0 0 90 54" role="img" aria-label="Guna Sri Sea Foods logo">
+                <rect width="90" height="54" rx="2" fill="#0785bd"/>
+                <path d="M9 34c7-19 24-27 45-22 9 2 16 7 22 14-11-8-24-11-37-7-9 3-15 8-18 15 8-8 17-11 28-9 8 1 14 5 18 10-8-4-16-5-24-3-5 1-9 4-11 8 10-5 21-4 31 3H25c-7 0-12-3-16-9z" fill="#fff"/>
+              </svg>
+              <div class="brand-name">GUNA SRI SEA FOODS</div>
+            </div>
+            <p class="address">Flot No 103 Alakananda Tower, Narasayya Agraharam, Bhimavaram-534201.<br>West Godavari Dt&nbsp; AP. Cell: 9110575745</p>
+            <h2 class="slip-title">WEIGHMENT SLIP</h2>
+
+            <div class="meta-line">
+              <p><strong>No. <span class="number-red" id="previewNumber">857</span></strong></p>
+              <p>Date: <span id="previewDate"></span></p>
+            </div>
+            <p class="party-line">Name: <strong id="previewCustomer"></strong></p>
+            <p class="party-line">Village/Town: <span id="previewVillage"></span></p>
+
+            <table class="bill-table">
+              <thead>
+                <tr>
+                  <th>Variety / Count</th>
+                  <th>Kgs.</th>
+                  <th>Gms.</th>
+                  <th>RATE</th>
+                  <th>Rs.</th>
+                </tr>
+              </thead>
+              <tbody id="previewItems"></tbody>
+              <tfoot>
+                <tr>
+                  <th>TOTAL</th>
+                  <th id="totalKgs">0</th>
+                  <th id="totalGms">000</th>
+                  <th></th>
+                  <th id="previewTotal">0</th>
+                </tr>
+              </tfoot>
+            </table>
+
+            <p class="signature">Signature</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <template id="itemRowTemplate">
+    <tr>
+      <td><input class="item-variety numeric" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 125"></td>
+      <td><input class="item-kgs numeric" type="number" min="0" step="1" placeholder="0"></td>
+      <td><input class="item-gms numeric" type="number" min="0" max="999" step="1" placeholder="000"></td>
+      <td><input class="item-rate numeric" type="number" min="0" step="0.01" placeholder="0"></td>
+      <td><button class="remove-item" type="button" aria-label="Remove item">×</button></td>
+    </tr>
+  </template>
+
+  <script src="pdf-lib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
